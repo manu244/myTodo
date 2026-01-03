@@ -1,0 +1,87 @@
+
+<div class="min-h-screen text-slate-800 dark:text-slate-200">
+  <app-header></app-header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col items-center mb-8">
+      <div class="bg-white dark:bg-gray-800 p-2 rounded-full shadow-md flex space-x-2">
+        <button
+          (click)="setView('main')"
+          [class.bg-indigo-600]="activeView() === 'main'"
+          [class.text-white]="activeView() === 'main'"
+          [class.hover:bg-indigo-500]="activeView() === 'main'"
+          [class.text-gray-600]="activeView() !== 'main'"
+          [class.dark:text-gray-300]="activeView() !== 'main'"
+          [class.hover:bg-gray-200]="activeView() !== 'main'"
+          [class.dark:hover:bg-gray-700]="activeView() !== 'main'"
+          class="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200"
+        >
+          🗓️ Daily Schedule
+        </button>
+        <button
+          (click)="setView('wfh')"
+          [class.bg-indigo-600]="activeView() === 'wfh'"
+          [class.text-white]="activeView() === 'wfh'"
+          [class.hover:bg-indigo-500]="activeView() === 'wfh'"
+          [class.text-gray-600]="activeView() !== 'wfh'"
+          [class.dark:text-gray-300]="activeView() !== 'wfh'"
+          [class.hover:bg-gray-200]="activeView() !== 'wfh'"
+          [class.dark:hover:bg-gray-700]="activeView() !== 'wfh'"
+          class="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200"
+        >
+          🏠 WFH Version
+        </button>
+        <button
+          (click)="setView('office')"
+          [class.bg-indigo-600]="activeView() === 'office'"
+          [class.text-white]="activeView() === 'office'"
+          [class.hover:bg-indigo-500]="activeView() === 'office'"
+          [class.text-gray-600]="activeView() !== 'office'"
+          [class.dark:text-gray-300]="activeView() !== 'office'"
+          [class.hover:bg-gray-200]="activeView() !== 'office'"
+          [class.dark:hover:bg-gray-700]="activeView() !== 'office'"
+          class="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200"
+        >
+          🏢 Office Version
+        </button>
+        <button
+          (click)="setView('challenge')"
+          [class.bg-orange-500]="activeView() === 'challenge'"
+          [class.text-white]="activeView() === 'challenge'"
+          [class.hover:bg-orange-600]="activeView() === 'challenge'"
+          [class.text-gray-600]="activeView() !== 'challenge'"
+          [class.dark:text-gray-300]="activeView() !== 'challenge'"
+          [class.hover:bg-gray-200]="activeView() !== 'challenge'"
+          [class.dark:hover:bg-gray-700]="activeView() !== 'challenge'"
+          class="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200"
+        >
+          🔥 30-Day Challenge
+        </button>
+      </div>
+    </div>
+
+    @switch (activeView()) {
+      @case ('main') {
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="md:col-span-2">
+            <app-schedule-viewer [scheduleData]="mainSchedule"></app-schedule-viewer>
+          </div>
+          <div>
+            <app-schedule-viewer [scheduleData]="[weeklyChecklist]"></app-schedule-viewer>
+          </div>
+        </div>
+      }
+      @case ('wfh') {
+        <app-schedule-viewer [scheduleData]="wfhSchedule"></app-schedule-viewer>
+      }
+      @case ('office') {
+        <app-schedule-viewer [scheduleData]="officeSchedule"></app-schedule-viewer>
+      }
+      @case ('challenge') {
+        <app-challenge-viewer></app-challenge-viewer>
+      }
+    }
+  </main>
+  
+  <app-footer></app-footer>
+</div>

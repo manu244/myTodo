@@ -1,0 +1,34 @@
+{
+  "hash": "5e1f0449",
+  "configHash": "b055b382",
+  "lockfileHash": "fcdd9fcc",
+  "browserHash": "fdf388f3",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "fb3e903c",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "5332c087",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "20f499f2",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-ZC7FMALY": {
+      "file": "chunk-ZC7FMALY.js"
+    },
+    "chunk-MNIDUX3A": {
+      "file": "chunk-MNIDUX3A.js"
+    }
+  }
+}

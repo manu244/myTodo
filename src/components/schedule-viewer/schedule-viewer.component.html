@@ -1,0 +1,66 @@
+
+<div class="space-y-8">
+  @for (schedule of scheduleData(); track schedule.title) {
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-shadow hover:shadow-xl">
+      <div class="p-6">
+        <h2 class="text-xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">{{ schedule.title }}</h2>
+        
+        @if (schedule.items.length > 0) {
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+              <thead class="bg-gray-50 dark:bg-gray-700">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider w-1/4">Time</th>
+                  <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Activity</th>
+                  <th scope="col" class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider w-12">✔</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                @for (item of schedule.items; track item.activity; let i = $index) {
+                  <tr 
+                    (click)="toggleItem(item)"
+                    [class.bg-green-50]="isItemChecked(item)"
+                    [class.dark:bg-green-900/30]="isItemChecked(item)"
+                    class="hover:bg-gray-50 dark:hover:bg-gray-700/50 cursor-pointer transition-colors duration-150">
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-500 dark:text-gray-400">{{ item.time }}</td>
+                    <td 
+                      [class.line-through]="isItemChecked(item)"
+                      [class.text-gray-500]="isItemChecked(item)"
+                      [class.dark:text-gray-500]="isItemChecked(item)"
+                      class="px-4 py-3 whitespace-normal text-sm text-gray-900 dark:text-gray-100 transition-all">
+                      {{ item.activity }}
+                    </td>
+                    <td class="px-4 py-3 text-center text-xl">
+                      <div class="w-6 h-6 rounded-md flex items-center justify-center transition-all duration-200"
+                        [class.bg-green-500]="isItemChecked(item)"
+                        [class.border-2]="!isItemChecked(item)"
+                        [class.border-gray-300]="!isItemChecked(item)"
+                        [class.dark:border-gray-600]="!isItemChecked(item)">
+                        @if (isItemChecked(item)) {
+                          <span class="text-white">✓</span>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
+        @if (schedule.notes && schedule.notes.length > 0) {
+          <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <ul class="space-y-2">
+              @for(note of schedule.notes; track note) {
+                <li class="flex items-start">
+                  <span class="text-green-500 mr-2 mt-1">✔</span>
+                  <span class="text-sm text-gray-600 dark:text-gray-300">{{ note }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
